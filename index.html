@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f472b6" />
+    <title>Carte de ses voyages</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://countriesnow.space" />
+    <link rel="preconnect" href="https://restcountries.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Carnet de monde</p>
+          <h1 id="app-title">Ses villes visitees, pays par pays</h1>
+          <p class="intro">
+            Un globe rose a faire tourner, une liste mondiale de pays et de
+            villes a cocher, et des souvenirs qui s'empilent joliment.
+          </p>
+        </div>
+
+        <div class="hero-actions" aria-label="Actions principales">
+          <button class="button primary" id="exportButton" type="button">
+            Exporter
+          </button>
+          <label class="button file-button" for="importInput">Importer</label>
+          <input id="importInput" type="file" accept="application/json" />
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Statistiques de voyage">
+        <article class="stat-panel">
+          <span class="stat-label">Monde visite</span>
+          <strong id="worldPercent">0%</strong>
+          <div class="meter"><span id="worldMeter"></span></div>
+          <small id="worldDetail">0 ville cochee</small>
+        </article>
+
+        <article class="stat-panel">
+          <span class="stat-label">Pays touches</span>
+          <strong id="countriesTouched">0</strong>
+          <div class="meter"><span id="countriesMeter"></span></div>
+          <small id="countriesDetail">0% des pays charges</small>
+        </article>
+
+        <article class="stat-panel">
+          <span class="stat-label">Favori du moment</span>
+          <strong id="topCountry">Aucun</strong>
+          <div class="meter"><span id="topCountryMeter"></span></div>
+          <small id="topCountryDetail">Coche une premiere ville</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="globe-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Globe interactif</p>
+              <h2>Tourne, zoome, explore</h2>
+            </div>
+            <button class="icon-button" id="resetGlobe" type="button" title="Recentrer le globe">
+              &#8635;
+            </button>
+          </div>
+          <div id="globe" aria-label="Globe terrestre rose navigable"></div>
+          <p class="hint">Glisse pour tourner, molette ou pincement pour zoomer.</p>
+        </div>
+
+        <div class="tracker-panel">
+          <div class="panel-heading tracker-heading">
+            <div>
+              <p class="eyebrow">Checklist</p>
+              <h2>Pays et villes</h2>
+            </div>
+            <select id="filterSelect" aria-label="Filtrer les pays">
+              <option value="all">Tous</option>
+              <option value="started">Commences</option>
+              <option value="completed">Complets</option>
+              <option value="empty">A decouvrir</option>
+            </select>
+          </div>
+
+          <div class="search-row">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Chercher un pays ou une ville"
+              aria-label="Chercher un pays ou une ville"
+            />
+          </div>
+
+          <div class="status-line" id="statusLine">Chargement des pays et villes...</div>
+          <div class="country-list" id="countryList" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="countryTemplate">
+      <article class="country-card">
+        <button class="country-top" type="button">
+          <span class="flag"></span>
+          <span class="country-name"></span>
+          <span class="country-percent"></span>
+        </button>
+        <div class="country-progress"><span></span></div>
+        <div class="city-tools">
+          <input class="city-input" type="text" placeholder="Ajouter une ville" />
+          <button class="small-button add-city" type="button">Ajouter</button>
+        </div>
+        <div class="city-list"></div>
+      </article>
+    </template>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
